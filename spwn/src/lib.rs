@@ -221,7 +221,7 @@ pub fn run_all_doc_examples() {
         globals.objects.clear();
 
         let mut contexts = start_context.clone();
-        contexts.inner().root_context_ptr = &mut contexts;
+        contexts.inner().root_context_ptr = &mut *contexts;
 
         match compiler::compile_scope(&statements, &mut contexts, &mut globals, info.clone()) {
             Ok(_) => (),

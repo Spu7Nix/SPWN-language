@@ -102,7 +102,7 @@ pub fn document_lib(path: &str) -> Result<(), RuntimeError> {
         false,
     )?;
 
-    if let FullContext::Split(_, _) = start_context {
+    if let FullContext::Split(_, _) = *start_context {
         return Err(RuntimeError::CustomError(errors::create_error(
             CompilerInfo::new(),
             "Documentation of context-splitting libraries is not yet supported!",

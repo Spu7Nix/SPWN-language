@@ -89,7 +89,7 @@ pub fn compile_spwn(
             false,
         )?;
 
-        if let FullContext::Split(_, _) = start_context {
+        if let FullContext::Split(_, _) = *start_context {
             return Err(RuntimeError::CustomError(create_error(
                 start_info,
                 "The standard library can not split the context",
@@ -1847,7 +1847,7 @@ pub fn import_module(
             false,
         )?;
 
-        if let FullContext::Split(_, _) = start_context {
+        if let FullContext::Split(_, _) = *start_context {
             return Err(RuntimeError::CustomError(create_error(
                 info,
                 "The standard library can not split the context",

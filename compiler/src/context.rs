@@ -40,9 +40,11 @@ pub enum FullContext {
 }
 
 impl FullContext {
-    pub fn new(globals: &Globals) -> Self {
-        let mut new = FullContext::Single(Context::new(globals));
-        new.inner().root_context_ptr = &mut new;
+    pub fn new(globals: &Globals) -> Box<Self> {
+        // GC follows this pointer from child contexts. Returning the root by
+        // value would leave it pointing at a moved stack local.
+        let mut new = Box::new(FullContext::Single(Context::new(globals)));
+        new.inner().root_context_ptr = &mut *new;
         new
     }
     pub fn inner(&mut self) -> &mut Context {

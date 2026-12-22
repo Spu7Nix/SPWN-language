@@ -196,17 +196,15 @@ pub(crate) fn spawn_optimisation(
 
     let mut swaps = Swaps::default();
 
-    // let mut start_counts = FnvHashMap::default();
-    // let mut end_counts = FnvHashMap::default();
-
-    // for ((start, end, _), _) in deduped.iter() {
-    //     start_counts
-    //         .entry(start)
-    //         .and_modify(|c| *c += 1)
-    //         .or_insert(1);
-
-    //     end_counts.entry(end).and_modify(|c| *c += 1).or_insert(1);
-    // }
+    // Flattening spawn chains can turn one incoming edge into several
+    // (e.g. collision and collision_exit both reach the same frame handler).
+    // A group can only be replaced by a unique neighbour in the new graph.
+    let mut outgoing = AHashMap::default();
+    let mut incoming = AHashMap::default();
+    for &(start, end, _) in deduped.keys() {
+        *outgoing.entry(start).or_insert(0usize) += 1;
+        *incoming.entry(end).or_insert(0usize) += 1;
+    }
 
     for ((start, end, delay), trigger) in deduped {
         let d = if delay.delay < 50 && delay.epsiloned {
@@ -260,12 +258,16 @@ pub(crate) fn spawn_optimisation(
             || toggle_groups.stops.contains_key(&end)
         {
             plain_trigger(network)
-        } else if d == 0 && !is_start_group(end, reserved) && network.map[&end].connections_in == 1
+        } else if d == 0
+            && !is_start_group(end, reserved)
+            && network.map[&end].connections_in == 1
+            && incoming[&end] == 1
         {
             //dbg!(end, start);
             insert_to_swaps(end, start, objects);
         } else if d == 0 && !is_start_group(start, reserved)
-                && network.map[&start].connections_in == 1 //??
+                && network.map[&start].connections_in == 1
+                && outgoing[&start] == 1
                 && (network.map[&start].triggers.is_empty()
                     || network.map[&start].triggers.iter().all(|t| t.deleted))
         {

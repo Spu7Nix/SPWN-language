@@ -4,6 +4,35 @@ use std::path::PathBuf;
 
 use crate::run_spwn;
 
+#[test]
+fn optimize_shared_frame_handler() {
+    // Both collision edges reach the same rotation through a chain of spawns.
+    let [_, level] = run_spwn(
+        "on(frame(), !{ 2g.rotate(2g, 10) })".to_string(),
+        vec![PathBuf::from("..")],
+        true,
+    )
+    .unwrap();
+    let objects: Vec<_> = level
+        .split_terminator(';')
+        .map(|obj| {
+            let mut fields = obj.split(',');
+            std::iter::from_fn(|| Some((fields.next()?, fields.next()?)))
+                .collect::<std::collections::HashMap<_, _>>()
+        })
+        .collect();
+    let collisions: Vec<_> = objects.iter().filter(|obj| obj["1"] == "1815").collect();
+    assert_eq!(collisions.len(), 2);
+    let rotation = objects.iter().find(|obj| obj["1"] == "1346").unwrap();
+    for collision in collisions {
+        assert!(objects.iter().any(|obj| {
+            obj["1"] == "1268"
+                && obj["57"].split('.').any(|g| g == collision["51"])
+                && rotation["57"].split('.').any(|g| g == obj["51"])
+        }));
+    }
+}
+
 macro_rules! run_test {
     {$([$attr:ident])? NAME: $name:ident CODE: $code:literal $(OUTPUT: $output:literal)?} => {
         #[test]
