@@ -1,4 +1,5 @@
 [workspace]
+resolver = "2"
 members = [
     "spwn",
     "parser",
@@ -20,3 +21,5 @@ opt-level = 2
 [profile.test]
 debug-assertions = false
 opt-level = 2
+
+

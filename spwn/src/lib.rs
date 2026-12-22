@@ -256,7 +256,7 @@ fn add_tests(
     all_tests: &mut Vec<(String, String)>,
 ) {
     match val {
-        value::Value::Macro(m) => {
+        value::Value::Macro(value::Macro::FuncLike(m)) => {
             if let Some(example) = m.tag.get_example(true) {
                 all_tests.push((name, example));
             }

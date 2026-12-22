@@ -169,11 +169,11 @@ impl FullContext {
         }
     }
 
-    pub fn with_breaks(&mut self) -> ContextIterWithBreaks {
+    pub fn with_breaks(&mut self) -> ContextIterWithBreaks<'_> {
         ContextIterWithBreaks::new(self)
     }
 
-    pub fn iter(&mut self) -> ContextIter {
+    pub fn iter(&mut self) -> ContextIter<'_> {
         ContextIter::new(self)
     }
     #[allow(clippy::missing_safety_doc)]

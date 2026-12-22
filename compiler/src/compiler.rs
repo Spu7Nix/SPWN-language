@@ -42,7 +42,7 @@ pub fn compile_spwn(
     permissions: BuiltinPermissions,
     initial_level: String,
     std_out: &mut impl Write,
-) -> Result<Globals, RuntimeError> {
+) -> Result<Globals<'_>, RuntimeError> {
     //variables that get changed throughout the compiling
 
     let mut globals = Globals::new(source.clone(), permissions, initial_level, std_out);
