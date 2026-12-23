@@ -127,7 +127,60 @@ Hello world!
     "
 }
 
+run_test! {
+    NAME: vector_arithmetic
+    CODE: r"
+a = vec2(6, 8)
+b = vec2(2, 3)
+$.assert((a + b).dims == [8, 11])
+$.assert((a - b).dims == [4, 5])
+$.assert((a * b).dims == [12, 24])
+$.assert((a / b).dims == [3, 8 / 3])
+$.assert((a % b).dims == [0, 2])
+$.assert((a ^ b).dims == [36, 512])
+$.assert((a /% b).dims == [3, 2])
+
+let v = vec2(6, 8)
+v += b
+$.assert([v.x, v.y] == [8, 11])
+v -= b
+v *= b
+$.assert(v.dims == [12, 24])
+v /= b
+v %= b
+v ^= b
+$.assert(v.dims == [0, 8])
+v /%= b
+$.assert(v.dims == [0, 2])
+v *= 3
+$.assert(v.dims == [0, 6] && v.y == 6)
+    "
+}
+
 // arrays
+run_test! {
+    NAME: array_predicates
+    CODE: r"
+arr = [1, 2, 3]
+$.assert(arr.filter(() => true) == arr)
+$.assert(arr.any((v, i) => v == 2 && i == 1))
+$.assert(arr.all((v, i) => v == i + 1))
+$.assert(arr.any((v, i, a) => v == a.length && i == 2))
+$.assert(arr.all((v, i, a) => a[i] == v))
+$.assert(!arr.any(() => false))
+$.assert(arr.all(() => true))
+$.assert(arr.partition(() => false) == [[], arr])
+$.assert(arr.partition((v, i, a) => i == a.length - 1) == [[3], [1, 2]])
+$.assert([1, 'a', 2].partition(@number) == [[1, 2], ['a']])
+$.assert(arr.partition(>1) == [[2, 3], [1]])
+$.assert(arr.partition() == [arr, []])
+$.assert([0, 1].partition(v => v) == [[1], [0]])
+$.assert([].partition(>1) == [[], []])
+$.assert([].all(>1))
+$.assert(![].any(>1))
+    "
+}
+
 run_test! {
     NAME: arr
     CODE: r"
