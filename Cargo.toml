@@ -21,5 +21,3 @@ opt-level = 2
 [profile.test]
 debug-assertions = false
 opt-level = 2
-
-

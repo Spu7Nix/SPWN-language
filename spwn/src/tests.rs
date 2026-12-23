@@ -6,7 +6,6 @@ use crate::run_spwn;
 
 #[test]
 fn optimize_shared_frame_handler() {
-    // Both collision edges reach the same rotation through a chain of spawns.
     let [_, level] = run_spwn(
         "on(frame(), !{ 2g.rotate(2g, 10) })".to_string(),
         vec![PathBuf::from("..")],
