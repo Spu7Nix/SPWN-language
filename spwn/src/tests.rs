@@ -133,9 +133,12 @@ run_test! {
     NAME: arr
     CODE: r"
 arr = [1, 2, 3, 4]
-$.print(arr.filter(el => el > 2))
-$.print(arr.filter(el => el >=2))
+$.print(arr.filter(>2))
+$.print(arr.filter(>=2))
 $.print(arr.filter(a => a > 2))
+$.assert([1, 'a', 2].filter(@number) == [1, 2])
+$.assert(arr.filter((_, i) => i < 2) == [1, 2])
+$.assert(arr.filter((_, i, a) => i == a.length - 1) == [4])
 $.print(arr.all(a => a > 0))
 $.print(arr.all(>0))
     "

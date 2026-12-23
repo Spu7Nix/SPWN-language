@@ -312,18 +312,18 @@ $.assert(arr.index_all(2) == [2,4])
         return output;
     },
 
-    filter: #[desc("Returns the elements of an array that meet the condition specified in the callback function."), example(u"
+    filter: #[desc("Returns a new array containing the elements that match a pattern or type, or for which a callback returns true."), example(u"
         arr1 = [1, 2, 3, 4, 5]
         $.assert(arr1.filter(el => el > 3) == [4, 5])
         $.assert(arr1.filter(>3) == [4, 5])
+        $.assert(arr1.filter((_, i) => i < 2) == [1, 2])
 
         arr2 = ['a', 1, true, 'b', 2, false, 'c']
         $.assert(arr2.filter(@number) == [1, 2])
         $.assert(arr2.filter(@string) == ['a', 'b', 'c'])
         $.assert(arr2.filter(@bool) == [true, false])
-
     ")]
-    (self, cb: @macro) -> @array | @NULL {
+    (self, #[desc("A pattern, a type indicator, or a boolean callback taking 0 to 3 arguments: `(value, index, array)`.")] cb: @macro | @pattern | @type_indicator) -> @array | @NULL {
         let output = [];
         for index in 0..self.length {
             value = self[index]
