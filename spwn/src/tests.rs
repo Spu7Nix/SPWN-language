@@ -133,8 +133,8 @@ run_test! {
     NAME: arr
     CODE: r"
 arr = [1, 2, 3, 4]
-$.print(arr.filter(>2))
-$.print(arr.filter(>=2))
+$.print(arr.filter(el => el > 2))
+$.print(arr.filter(el => el >=2))
 $.print(arr.filter(a => a > 2))
 $.print(arr.all(a => a > 0))
 $.print(arr.all(>0))

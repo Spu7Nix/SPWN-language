@@ -114,7 +114,7 @@ pub fn run_spwn(
 
     objects.extend(compiled.objects);
 
-    let (new_ls, _) = leveldata::append_objects(objects, &String::new())?;
+    let (new_ls, _) = leveldata::append_objects(objects, "")?;
 
     Ok([String::from_utf8_lossy(&std_out).to_string(), new_ls])
 }
@@ -128,7 +128,7 @@ pub fn run_all_doc_examples() {
 
     let mut globals_path = std::env::current_dir().unwrap();
     globals_path.push("temp"); // this folder doesn't actually exist, but it needs to be there because .parent is called in import_module
-    let mut std_out = Vec::<u8>::new();
+    let mut std_out: Vec<u8> = Vec::new();
 
     let permissions = builtins::BuiltinPermissions::new();
 
@@ -165,7 +165,7 @@ pub fn run_all_doc_examples() {
 
     let implementations = globals.implementations.clone();
 
-    let mut all_tests = Vec::new();
+    let mut all_tests: Vec<(String, String)> = Vec::new();
 
     add_tests("std".to_string(), exports, &globals, &mut all_tests);
 
@@ -183,12 +183,12 @@ pub fn run_all_doc_examples() {
     }
 
     for (name, code) in builtins::BUILTIN_EXAMPLES {
-        if permissions.is_allowed(builtins::Builtin::from_str(*name).unwrap()) {
+        if permissions.is_allowed(builtins::Builtin::from_str(name).unwrap()) {
             all_tests.push((format!("$.{}", name), code.to_string()));
         }
     }
 
-    let mut all_failed_tests = Vec::new();
+    let mut all_failed_tests: Vec<(String, String)> = Vec::new();
 
     //let storage = globals.stored_values.clone();
 
@@ -206,7 +206,7 @@ pub fn run_all_doc_examples() {
         };
 
         let (statements, _) = match parse_spwn(code, source.clone(), BUILTIN_NAMES) {
-            Ok(a) => a,
+            Ok(s) => s,
             Err(e) => {
                 let mut out = Vec::<u8>::new();
                 create_report(ErrorReport::from(e))

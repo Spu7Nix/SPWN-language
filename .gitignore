@@ -11,3 +11,5 @@ pckp_libraries
 .pckp_tmp
 test/flow_level
 result/
+compile_commands.json
+scripts/

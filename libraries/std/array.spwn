@@ -7,13 +7,12 @@ array_callback = (cb: @macro, value, index: @number, array: @array) -> _ {
         (_,_)->_: cb(value, index),
         (_,_,_)->_: cb(value, index, array),
         else: (){
-            throw "Expected 0 to 3 macro arguments, got {} arguments.".fmt(cb.args.length)
+            throw "Expected a macro with 0 to 3 arguments, got {} arguments.".fmt(cb.args.length)
         }(),
     }
 }
 
 impl @array {
-
     is_empty: #[desc("Returns true if the array has a length of 0, false otherwise."), example(u"
         arr = []
         arr2 = [1, 2, 3]

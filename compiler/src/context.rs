@@ -116,8 +116,8 @@ impl FullContext {
     pub fn reset_return_vals(&mut self, globals: &Globals) {
         for c in self.with_breaks() {
             let c = c.inner();
-            (*c).return_value = globals.NULL_STORAGE;
-            (*c).return_value2 = globals.NULL_STORAGE;
+            c.return_value = globals.NULL_STORAGE;
+            c.return_value2 = globals.NULL_STORAGE;
         }
     }
 
