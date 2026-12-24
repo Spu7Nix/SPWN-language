@@ -220,8 +220,7 @@ pub fn run_all_doc_examples() {
         //globals.stored_values = storage.clone();
         globals.objects.clear();
 
-        let mut contexts = start_context.clone();
-        contexts.inner().root_context_ptr = &mut *contexts;
+        let mut contexts = start_context.inner().clone_as_root();
 
         match compiler::compile_scope(&statements, &mut contexts, &mut globals, info.clone()) {
             Ok(_) => (),
