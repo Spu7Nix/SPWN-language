@@ -42,7 +42,7 @@ pub fn compile_spwn(
     permissions: BuiltinPermissions,
     initial_level: String,
     std_out: &mut impl Write,
-) -> Result<Globals, RuntimeError> {
+) -> Result<Globals<'_>, RuntimeError> {
     //variables that get changed throughout the compiling
 
     let mut globals = Globals::new(source.clone(), permissions, initial_level, std_out);
@@ -89,7 +89,7 @@ pub fn compile_spwn(
             false,
         )?;
 
-        if let FullContext::Split(_, _) = start_context {
+        if let FullContext::Split(_, _) = *start_context {
             return Err(RuntimeError::CustomError(create_error(
                 start_info,
                 "The standard library can not split the context",
@@ -1847,7 +1847,7 @@ pub fn import_module(
             false,
         )?;
 
-        if let FullContext::Split(_, _) = start_context {
+        if let FullContext::Split(_, _) = *start_context {
             return Err(RuntimeError::CustomError(create_error(
                 info,
                 "The standard library can not split the context",

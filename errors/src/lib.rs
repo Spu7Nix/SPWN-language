@@ -95,9 +95,7 @@ impl RainbowColorGenerator {
         let x = c * (1.0 - (h % 2.0 - 1.0).abs());
         let m = hsl.b - c * 0.5;
 
-        let (red, green, blue) = if h >= 0.0 && h < 0.0 {
-            (c, x, 0.0)
-        } else if (1.0..2.0).contains(&h) {
+        let (red, green, blue) = if (1.0..2.0).contains(&h) {
             (x, c, 0.0)
         } else if (2.0..3.0).contains(&h) {
             (0.0, c, x)

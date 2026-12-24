@@ -34,109 +34,77 @@ impl @vector {
 
     _plus_: (self, other: @vector) -> @vector {
         self.assert_dims(other)
-        return @vector::new( self.dims.map_index((el,i) => el + other.dims[i]) )
+        return @vector::new(self.dims.map((el, i) => el + other.dims[i]))
     },
     _add_: (self, other: @vector) -> @NULL {
-        self.assert_dims(other)
-        self.dims.map_index((el,i) => el + other.dims[i], true)
+        self = self + other
     },
     _minus_: (self, other: @vector) -> @vector {
         self.assert_dims(other)
-        return @vector::new( self.dims.map_index((el,i) => el - other.dims[i]) )
+        return @vector::new(self.dims.map((el, i) => el - other.dims[i]))
     },
     _subtract_: (self, other: @vector) -> @NULL {
-        self.assert_dims(other)
-        self.dims.map_index((el,i) => el - other.dims[i], true)
+        self = self - other
     },
     _times_: (self, other: @vector | @number) -> @vector {
         if other.type == @vector {
             self.assert_dims(other)
         }
         return match other {
-            @vector: @vector::new( self.dims.map_index((el,i) => el * other.dims[i])),
+            @vector: @vector::new(self.dims.map((el, i) => el * other.dims[i])),
             @number: @vector::new( self.dims.map(el => el * other)),
         }
     },
     _multiply_: (self, other: @vector | @number) -> @NULL {
-        if other.type == @vector {
-            self.assert_dims(other)
-        }
-        match other {
-            @vector: self.dims.map_index((el,i) => el * other.dims[i], true),
-            @number: self.dims.map(el => el * other, true),
-        }
+        self = self * other
     },
     _divided_by_: (self, other: @vector | @number) -> @vector {
         if other.type == @vector {
             self.assert_dims(other)
         }
         return match other {
-            @vector: @vector::new( self.dims.map_index((el,i) => el / other.dims[i]))
+            @vector: @vector::new(self.dims.map((el, i) => el / other.dims[i]))
             @number: @vector::new( self.dims.map(el => el / other))
         }
     },
     _divide_: (self, other: @vector | @number) -> @NULL {
-        if other.type == @vector {
-            self.assert_dims(other)
-        }
-        match other {
-            @vector: self.dims.map_index((el,i) => el / other.dims[i], true)
-            @number: self.dims.map(el => el / other, true)
-        }
+        self = self / other
     },
     _mod_: (self, other: @vector | @number) -> @vector {
         if other.type == @vector {
             self.assert_dims(other)
         }
         return match other {
-            @vector: @vector::new( self.dims.map_index((el,i) => el % other.dims[i]))
+            @vector: @vector::new(self.dims.map((el, i) => el % other.dims[i]))
             @number: @vector::new( self.dims.map(el => el % other))
         }
     },
     _modulate_: (self, other: @vector | @number) -> @NULL {
-        if other.type == @vector {
-            self.assert_dims(other)
-        }
-        match other {
-            @vector: self.dims.map_index((el,i) => el % other.dims[i], true)
-            @number: self.dims.map(el => el % other, true)
-        }
+        self = self % other
     },
     _pow_: (self, other: @vector | @number) -> @vector {
         if other.type == @vector {
             self.assert_dims(other)
         }
         return match other {
-            @vector: @vector::new( self.dims.map_index((el,i) => el ^ other.dims[i]))
+            @vector: @vector::new(self.dims.map((el, i) => el ^ other.dims[i]))
             @number: @vector::new( self.dims.map(el => el ^ other))
         }
     },
     _exponate_: (self, other: @vector | @number) -> @NULL {
-        if other.type == @vector {
-            self.assert_dims(other)
-        }
-        match other {
-            @vector: self.dims.map_index((el,i) => el ^ other.dims[i], true)
-            @number: self.dims.map(el => el ^ other, true)
-        }
+        self = self ^ other
     },
-    _intdivide_: (self, other: @vector | @number) -> @vector {
+    _intdivided_by_: (self, other: @vector | @number) -> @vector {
         if other.type == @vector {
             self.assert_dims(other)
         }
         return match other {
-            @vector: @vector::new( self.dims.map_index((el,i) => el /% other.dims[i]))
+            @vector: @vector::new(self.dims.map((el, i) => el /% other.dims[i]))
             @number: @vector::new( self.dims.map(el => el /% other))
         }
     },
-    _intdivided_by_: (self, other: @vector | @number) -> @NULL {
-        if other.type == @vector {
-            self.assert_dims(other)
-        }
-        match other {
-            @vector: self.dims.map_index((el,i) => el /% other.dims[i], true)
-            @number: self.dims.map(el => el /% other, true)
-        }
+    _intdivide_: (self, other: @vector | @number) -> @NULL {
+        self = self /% other
     },
 
     _equal_: (self, other: @vector) -> @bool {

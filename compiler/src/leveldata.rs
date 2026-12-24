@@ -7,8 +7,6 @@ use ahash::{AHashMap, AHashSet};
 use parser::ast::ObjectMode;
 use std::hash::Hash;
 
-pub struct TriggerOrder(f32);
-
 #[derive(Clone, PartialEq, Debug)]
 pub enum ObjParam {
     Group(Group),

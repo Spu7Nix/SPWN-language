@@ -30,7 +30,7 @@ pub struct Context {
     variables: AHashMap<LocalIntern<String>, Vec<VariableData>>,
     pub return_value: StoredValue,
     pub return_value2: StoredValue,
-    pub root_context_ptr: *mut FullContext,
+    pub(crate) root_context_ptr: *mut FullContext,
 }
 
 #[derive(Debug, Clone)]
@@ -40,9 +40,11 @@ pub enum FullContext {
 }
 
 impl FullContext {
-    pub fn new(globals: &Globals) -> Self {
-        let mut new = FullContext::Single(Context::new(globals));
-        new.inner().root_context_ptr = &mut new;
+    pub fn new(globals: &Globals) -> Box<Self> {
+        // GC follows this pointer from child contexts. Returning the root by
+        // value would leave it pointing at a moved stack local.
+        let mut new = Box::new(FullContext::Single(Context::new(globals)));
+        new.inner().root_context_ptr = &mut *new;
         new
     }
     pub fn inner(&mut self) -> &mut Context {
@@ -114,8 +116,8 @@ impl FullContext {
     pub fn reset_return_vals(&mut self, globals: &Globals) {
         for c in self.with_breaks() {
             let c = c.inner();
-            (*c).return_value = globals.NULL_STORAGE;
-            (*c).return_value2 = globals.NULL_STORAGE;
+            c.return_value = globals.NULL_STORAGE;
+            c.return_value2 = globals.NULL_STORAGE;
         }
     }
 
@@ -169,11 +171,11 @@ impl FullContext {
         }
     }
 
-    pub fn with_breaks(&mut self) -> ContextIterWithBreaks {
+    pub fn with_breaks(&mut self) -> ContextIterWithBreaks<'_> {
         ContextIterWithBreaks::new(self)
     }
 
-    pub fn iter(&mut self) -> ContextIter {
+    pub fn iter(&mut self) -> ContextIter<'_> {
         ContextIter::new(self)
     }
     #[allow(clippy::missing_safety_doc)]
@@ -312,8 +314,14 @@ impl Context {
         }
     }
 
+    pub fn clone_as_root(&self) -> Box<FullContext> {
+        let mut new = Box::new(FullContext::Single(self.clone()));
+        new.inner().root_context_ptr = &mut *new;
+        new
+    }
+
     pub fn next_fn_id(&mut self, globals: &mut Globals) {
-        (*globals).func_ids.push(FunctionId {
+        globals.func_ids.push(FunctionId {
             parent: Some(self.func_id),
             obj_list: Vec::new(),
             width: None,
